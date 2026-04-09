@@ -180,4 +180,40 @@ const selectLanguage = (locale) => {
   color: #2563eb;
   flex-shrink: 0;
 }
+
+/* Dark sidebar context overrides */
+.language-button {
+  background: transparent;
+  border-color: #334155;
+  color: #94a3b8;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.language-button:hover {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+.globe-icon {
+  color: #64748b;
+}
+
+.language-label {
+  color: #94a3b8;
+}
+
+.chevron {
+  color: #64748b;
+  margin-left: auto;
+}
+
+/* Open dropdown upward — avoids clipping at bottom of sidebar */
+.dropdown-menu {
+  bottom: calc(100% + 0.5rem);
+  top: auto;
+  left: 0;
+  right: auto;
+}
 </style>

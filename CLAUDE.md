@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 Factory Inventory Management System Demo with GitHub integration - Full-stack application with Vue 3 frontend, Python FastAPI backend, and in-memory mock data (no database).
 
 ## Critical Tool Usage Rules
@@ -28,16 +30,30 @@ Use the Task tool with these specialized subagents for appropriate tasks:
 - **Backend**: Python FastAPI (port 8001)
 - **Data**: JSON files in `server/data/` loaded via `server/mock_data.py`
 
-## Quick Start
+## Commands
 
 ```bash
-# Backend
-cd server
-uv run python main.py
+# One-command startup (macOS/Linux)
+./scripts/start.sh   # starts both servers
+./scripts/stop.sh    # stops both servers
 
-# Frontend
-cd client
-npm install && npm run dev
+# Backend only
+cd server && uv run python main.py
+
+# Frontend only
+cd client && npm install && npm run dev
+
+# Run all backend tests
+cd tests && uv run pytest -v
+
+# Run a single test file
+cd tests && uv run pytest backend/test_inventory.py -v
+
+# Run a single test
+cd tests && uv run pytest backend/test_inventory.py::TestInventoryEndpoints::test_get_all_inventory -v
+
+# Production build
+cd client && npm run build
 ```
 
 ## Key Patterns
@@ -45,13 +61,19 @@ npm install && npm run dev
 **Filter System**: 4 filters (Time Period, Warehouse, Category, Order Status) apply to all data via query params
 **Data Flow**: Vue filters → `client/src/api.js` → FastAPI → In-memory filtering → Pydantic validation → Computed properties
 **Reactivity**: Raw data in refs (`allOrders`, `inventoryItems`), derived data in computed properties
+**Composables**: Shared state lives in `client/src/composables/` — `useFilters.js` (global filter state), `useAuth.js` (auth state), `useI18n.js` (translations)
+**i18n**: Translation strings in `client/src/locales/en.js` and `ja.js`; accessed via `useI18n` composable
 
 ## API Endpoints
 - `GET /api/inventory` - Filters: warehouse, category
 - `GET /api/orders` - Filters: warehouse, category, status, month
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
-- `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/spending/summary` - Totals
+- `GET /api/spending/monthly` - Monthly breakdown
+- `GET /api/spending/categories` - By category
+- `GET /api/spending/transactions` - Recent transactions
+- API docs at `http://localhost:8001/docs`
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
@@ -62,10 +84,16 @@ npm install && npm run dev
 
 ## File Locations
 - Views: `client/src/views/*.vue`
+- Components: `client/src/components/*.vue`
+- Composables: `client/src/composables/`
 - API Client: `client/src/api.js`
 - Backend: `server/main.py`, `server/mock_data.py`
 - Data: `server/data/*.json`
+- Tests: `tests/backend/`
 - Styles: `client/src/App.vue`
+
+## Code Style
+- Always document non-obvious logic changes with comments
 
 ## Design System
 - Colors: Slate/gray (#0f172a, #64748b, #e2e8f0)

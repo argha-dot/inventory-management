@@ -278,4 +278,37 @@ const handleLogout = () => {
   min-width: 20px;
   text-align: center;
 }
+
+/* Dark sidebar context overrides */
+.profile-button {
+  background: transparent;
+  border-color: #334155;
+  color: #94a3b8;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.profile-button:hover {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.profile-name {
+  color: #e2e8f0;
+  font-size: 0.813rem;
+}
+
+.chevron {
+  margin-left: auto;
+  color: #64748b;
+}
+
+/* Open dropdown upward — avoids clipping at bottom of sidebar */
+.dropdown-menu {
+  bottom: calc(100% + 0.5rem);
+  top: auto;
+  left: 0;
+  right: auto;
+  min-width: 240px;
+}
 </style>
